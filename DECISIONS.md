@@ -18,7 +18,7 @@
 - Fake Name and Address engines bundle local datasets, state-to-ZIP prefix mappings, RFC 2606 reserved domains (@example.com/org/net), and NANP fictional numbers (555-0100..0199) with zero external network traffic.
 - PDF generation maps exact typographic point coordinates (72 pt/in) for A4 and Letter standards using pdf-lib.
 - Background Image generator creates procedural canvas gradients and geometric patterns with CSS export and resolution presets up to 4K.
-- EMI calculator supports reducing-balance and flat-rate calculations with Indian Lakh/Crore (en-IN) number formatting when INR is chosen.
+- EMI calculator supports reducing-balance and flat-rate calculations defaulting to USD ($) with standard en-US number formatting.
 - Live preview framing headers use selective header overrides on `/preview*` (`! X-Frame-Options` and `! Content-Security-Policy`) to resolve multiple-CSP header conflicts across host providers.
 - Standalone builds use localized `allowBuilds: { esbuild: true }` inside each project folder to satisfy pnpm v12 script approval policies in isolated environments while maintaining zero cross-folder workspace dependencies.
 - Storage layer is abstracted behind `ContentStore` interface (`listSites`, `readFile`, `readSiteContent`, `commitBatch`, etc.) so a database-backed store or alternative Git provider can be added without altering editors, linters, preview, or bulk tools.

@@ -1,9 +1,9 @@
 {
   "source": "_template/engines/loan",
-  "timestamp": "2026-11-24T07:28:07.425Z",
+  "timestamp": "2026-12-02T12:07:34.535Z",
   "files": {
-    "index.test.ts": "7d76b4093db944c8745dc1bb7fec8390d585f16f2bf216fcdb630d904c3c9e99",
-    "index.ts": "a43770158ad2e5e2d120228f994f4c596db5f0315a11e7e6eeb7f8adfce32486"
+    "index.test.ts": "ae157843abe1969e82b0af7e68033652aa75fa7941ce3f248ff015a3ff6ec318",
+    "index.ts": "bb7efad1426645ecc796dd31dacab5ac4ca13fa316359a94e4661737057ed11f"
   },
-  "aggregateHash": "51befc2891fa76f5ad09e3131b2472d1994f2edf4807f288bcd0592e32fdf08f"
+  "aggregateHash": "595e59a85a80bc13b8f6173bb7d721ed4dabb32e4991b1b45ca6a8d3b8c29beb"
 }

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import Decimal from 'decimal.js';
-import { calculateLoan } from './index';
+import { calculateLoan, formatCurrency } from './index';
 
 describe('Loan Calculator Engine', () => {
   // Vector 1: 10,000 @ 6% / 36 mo → payment 304.22, total interest 951.88, total paid 10,951.88.
@@ -115,6 +115,12 @@ describe('Loan Calculator Engine', () => {
       ),
       { numRuns: 30 }
     );
+  });
+
+  it('formats currency values using standard US comma grouping', () => {
+    expect(formatCurrency('1000000', 'USD')).toBe('1,000,000.00');
+    expect(formatCurrency(245501.23)).toBe('245,501.23');
+    expect(formatCurrency('invalid')).toBe('0.00');
   });
 });
 

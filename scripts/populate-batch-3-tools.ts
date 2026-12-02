@@ -420,9 +420,9 @@ const emiFaqs = [
     answer: 'In flat-rate loans, interest is charged on the original principal for the entire loan duration, resulting in a substantially higher effective interest cost compared to a reducing-balance loan of the same nominal rate.'
   },
   {
-    id: 'indian-number-system-lakh-crore',
-    question: 'How does the Indian Lakh / Crore numbering system work?',
-    answer: 'When Indian Rupee (INR) is selected, figures are grouped in the South Asian format: 1,00,000 (1 Lakh) and 1,00,00,000 (1 Crore) using the en-IN formatting locale.'
+    id: 'supported-currencies-and-formatting',
+    question: 'Which currencies and number formats are supported?',
+    answer: 'The calculator defaults to US Dollars ($ USD) with standard comma-thousands formatting (such as $100,000.00) and two-decimal precision. You can also switch between USD, EUR, GBP, CAD, and AUD at any time.'
   },
   {
     id: 'can-i-download-the-schedule',
@@ -456,10 +456,10 @@ import React, { useState } from 'react';
 import { calculateLoan, formatCurrency } from '../engines/loan';
 
 export const Tool: React.FC = () => {
-  const [amount, setAmount] = useState<string>('1000000');
-  const [rate, setRate] = useState<string>('9');
+  const [amount, setAmount] = useState<string>('100000');
+  const [rate, setRate] = useState<string>('6.5');
   const [tenureYears, setTenureYears] = useState<string>('5');
-  const [currency, setCurrency] = useState<string>('INR');
+  const [currency, setCurrency] = useState<string>('USD');
   const [isFlatRate, setIsFlatRate] = useState<boolean>(false);
 
   const months = Math.max(1, Math.round(parseFloat(tenureYears) * 12 || 12));
@@ -507,10 +507,11 @@ export const Tool: React.FC = () => {
             onChange={(e) => setCurrency(e.target.value)}
             className="px-2.5 py-1 bg-white dark:bg-slate-800 border rounded font-medium"
           >
-            <option value="INR">₹ INR (Lakh/Crore)</option>
             <option value="USD">$ USD</option>
             <option value="EUR">€ EUR</option>
             <option value="GBP">£ GBP</option>
+            <option value="CAD">C$ CAD</option>
+            <option value="AUD">A$ AUD</option>
           </select>
         </div>
         <label className="flex items-center gap-2 cursor-pointer font-medium text-slate-700 dark:text-slate-300">
@@ -570,7 +571,7 @@ export const Tool: React.FC = () => {
             Monthly EMI ({isFlatRate ? 'Flat Rate' : 'Reducing Balance'})
           </div>
           <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400">
-            {currency === 'INR' ? '₹ ' : '$ '}
+            {({ USD: '$', EUR: '€', GBP: '£', CAD: 'C$', AUD: 'A$' } as Record<string, string>)[currency] ?? '$'}
             {formatCurrency(result.monthlyPayment, currency)}
           </div>
           <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs">

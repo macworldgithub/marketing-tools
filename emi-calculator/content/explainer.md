@@ -15,8 +15,8 @@ In retail consumer electronics or vehicle dealer financing, lenders occasionally
 $$\text{EMI}_{\text{flat}} = \frac{P + \left(P \times \frac{\text{Rate}}{100} \times \text{Years}\right)}{n}$$
 Our tool labels this mode explicitly to help borrowers identify the substantially higher effective interest cost of flat loans compared to diminishing balance financing.
 
-## South Asian (en-IN) Number Formatting
-When INR (₹) is selected, numeric figures format according to South Asian grouping conventions: the rightmost three digits are grouped together, followed by pairs of two digits (e.g. ₹ 1,00,000 for 1 Lakh and ₹ 1,00,00,000 for 1 Crore).
+## Standard USD & Currency Formatting
+All calculations default to US Dollars ($ USD) using standard international thousands grouping (`en-US`, e.g., `$100,000.00` and `$1,000,000.00`) rounded to two decimal places. Additional major currencies including EUR (€), GBP (£), CAD (C$), and AUD (A$) are available in the currency selector.
 
 ## Amortization Schedule Integrity
 Each month, interest is calculated on the remaining balance: $\text{interest} = \text{round}(\text{balance} \times r, 2)$, and principal repayment is $\text{EMI} - \text{interest}$. The final payment adjusts by the few accumulated fractional cents to guarantee the ending balance is exactly $0.00$.

@@ -4,17 +4,28 @@ import React, { useState, useEffect } from 'react';
 import { calculateLoan, formatCurrency } from '../engines/loan';
 import { RotateCcw } from 'lucide-react';
 
+const CURRENCY_SYMBOLS: Record<string, string> = {
+  USD: '$',
+  EUR: '€',
+  GBP: '£',
+  CAD: 'C$',
+  AUD: 'A$',
+};
+
 export const Tool: React.FC = () => {
-  const [amount, setAmount] = useState<string>('1000000');
-  const [rate, setRate] = useState<string>('9');
+  const [amount, setAmount] = useState<string>('100000');
+  const [rate, setRate] = useState<string>('6.5');
   const [tenureYears, setTenureYears] = useState<string>('5');
-  const [currency, setCurrency] = useState<string>('INR');
+  const [currency, setCurrency] = useState<string>('USD');
   const [isFlatRate, setIsFlatRate] = useState<boolean>(false);
 
+  const symbol = CURRENCY_SYMBOLS[currency] ?? '$';
+
   const handleReset = () => {
-    setAmount('1000000');
-    setRate('9');
+    setAmount('100000');
+    setRate('6.5');
     setTenureYears('5');
+    setCurrency('USD');
     setIsFlatRate(false);
   };
 
@@ -69,10 +80,11 @@ export const Tool: React.FC = () => {
             onChange={(e) => setCurrency(e.target.value)}
             className="px-2.5 py-1 bg-white dark:bg-slate-800 border rounded font-medium"
           >
-            <option value="INR">₹ INR (Lakh/Crore)</option>
             <option value="USD">$ USD</option>
             <option value="EUR">€ EUR</option>
             <option value="GBP">£ GBP</option>
+            <option value="CAD">C$ CAD</option>
+            <option value="AUD">A$ AUD</option>
           </select>
         </div>
         <div className="flex items-center gap-3">
@@ -143,19 +155,21 @@ export const Tool: React.FC = () => {
             Monthly EMI ({isFlatRate ? 'Flat Rate' : 'Reducing Balance'})
           </div>
           <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400">
-            {currency === 'INR' ? '₹ ' : '$ '}
+            {symbol}
             {formatCurrency(result.monthlyPayment, currency)}
           </div>
           <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs">
             <div>
               <span className="text-slate-500 block">Total Interest</span>
               <span className="font-bold text-slate-900 dark:text-white text-sm">
+                {symbol}
                 {formatCurrency(result.totalInterest, currency)}
               </span>
             </div>
             <div>
               <span className="text-slate-500 block">Total Payment (P + I)</span>
               <span className="font-bold text-slate-900 dark:text-white text-sm">
+                {symbol}
                 {formatCurrency(result.totalPaid, currency)}
               </span>
             </div>

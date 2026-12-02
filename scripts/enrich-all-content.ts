@@ -384,7 +384,7 @@ writeContent('alphabetical-order-sorter', sorterFaqs, sorterExplainer);
 const emiFaqs = [
   { id: 'how-is-reducing-balance-emi-calculated', question: 'How is reducing-balance EMI calculated?', answer: 'Reducing-balance EMI uses the standard financial formula: EMI = [P × r × (1+r)^n] / [(1+r)^n - 1], where P is principal, r is the monthly interest rate (annual rate / 12 / 100), and n is the tenure in months.' },
   { id: 'reducing-balance-vs-flat-rate', question: 'What is the difference between reducing balance and flat rate?', answer: 'In flat-rate loans, interest is charged on the original principal for the entire loan duration, resulting in a substantially higher effective interest cost compared to a reducing-balance loan of the same nominal rate.' },
-  { id: 'indian-number-system-lakh-crore', question: 'How does the Indian Lakh / Crore numbering system work?', answer: 'When Indian Rupee (INR) is selected, figures are grouped in the South Asian format: 1,00,000 (1 Lakh) and 1,00,00,000 (1 Crore) using the en-IN formatting locale.' },
+  { id: 'supported-currencies-and-formatting', question: 'Which currencies and number formats are supported?', answer: 'The calculator defaults to US Dollars ($ USD) with standard comma-thousands formatting (such as $100,000.00) and two-decimal precision. You can also switch between USD, EUR, GBP, CAD, and AUD at any time.' },
   { id: 'can-i-download-the-schedule', question: 'Can I download the month-by-month repayment schedule?', answer: 'Yes. You can export the complete repayment schedule as a CSV spreadsheet detailing principal, interest, and outstanding balance for every installment.' },
   { id: 'zero-interest-emi', question: 'Does this calculator support 0% interest no-cost EMIs?', answer: 'Yes. If the interest rate is set to 0%, the monthly EMI simplifies exactly to Principal divided by tenure without division-by-zero errors.' },
   { id: 'final-installment-rounding-adjustment', question: 'Why is the final monthly EMI sometimes a few cents different?', answer: 'Because monthly payments are rounded to two decimal places, small fractional cent differences accumulate over decades. The final payment is adjusted to settle the remaining balance to exactly zero.' },
@@ -410,8 +410,8 @@ In retail consumer electronics or vehicle dealer financing, lenders occasionally
 $$\\text{EMI}_{\\text{flat}} = \\frac{P + \\left(P \\times \\frac{\\text{Rate}}{100} \\times \\text{Years}\\right)}{n}$$
 Our tool labels this mode explicitly to help borrowers identify the substantially higher effective interest cost of flat loans compared to diminishing balance financing.
 
-## South Asian (en-IN) Number Formatting
-When INR (₹) is selected, numeric figures format according to South Asian grouping conventions: the rightmost three digits are grouped together, followed by pairs of two digits (e.g. ₹ 1,00,000 for 1 Lakh and ₹ 1,00,00,000 for 1 Crore).
+## Standard USD & Currency Formatting
+All calculations default to US Dollars ($ USD) using standard international thousands grouping (\`en-US\`, e.g., \`$100,000.00\` and \`$1,000,000.00\`) rounded to two decimal places. Additional major currencies including EUR (€), GBP (£), CAD (C$), and AUD (A$) are available in the currency selector.
 
 ## Amortization Schedule Integrity
 Each month, interest is calculated on the remaining balance: $\\text{interest} = \\text{round}(\\text{balance} \\times r, 2)$, and principal repayment is $\\text{EMI} - \\text{interest}$. The final payment adjusts by the few accumulated fractional cents to guarantee the ending balance is exactly $0.00$.

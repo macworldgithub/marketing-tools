@@ -147,16 +147,9 @@ export function calculateLoan(params: LoanParams): LoanResult {
   };
 }
 
-export function formatCurrency(amount: number | string, currency: string = 'USD'): string {
+export function formatCurrency(amount: number | string, _currency: string = 'USD'): string {
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
   if (isNaN(num)) return '0.00';
-
-  if (currency === 'INR' || currency === '₹') {
-    return new Intl.NumberFormat('en-IN', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(num);
-  }
 
   return new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 2,

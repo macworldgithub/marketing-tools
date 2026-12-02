@@ -12,9 +12,9 @@
       "answer": "In flat-rate loans, interest is charged on the original principal for the entire loan duration, resulting in a substantially higher effective interest cost compared to a reducing-balance loan of the same nominal rate."
     },
     {
-      "id": "indian-number-system-lakh-crore",
-      "question": "How does the Indian Lakh / Crore numbering system work?",
-      "answer": "When Indian Rupee (INR) is selected, figures are grouped in the South Asian format: 1,00,000 (1 Lakh) and 1,00,00,000 (1 Crore) using the en-IN formatting locale."
+      "id": "supported-currencies-and-formatting",
+      "question": "Which currencies and number formats are supported?",
+      "answer": "The calculator defaults to US Dollars ($ USD) with standard comma-thousands formatting (such as $100,000.00) and two-decimal precision. You can also switch between USD, EUR, GBP, CAD, and AUD at any time."
     },
     {
       "id": "can-i-download-the-schedule",
